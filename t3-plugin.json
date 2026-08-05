@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "com.t3code.gitbutler",
+  "displayName": "GitButler source control",
+  "version": "0.1.0",
+  "runtime": { "kind": "managed-app", "command": ["gitbutler-t3-plugin"], "restart": "on-failure" },
+  "contributes": {
+    "panels": [{ "id": "gitbutler.status", "title": "Source control", "surface": "project" }],
+    "commands": [{ "id": "gitbutler.refresh", "title": "Refresh GitButler status" }]
+  },
+  "capabilities": [
+    { "kind": "filesystem.read", "roots": ["project.root"] },
+    { "kind": "filesystem.write", "roots": ["project.root"] },
+    { "kind": "ui.embed", "surfaces": ["project"] }
+  ]
+}
